@@ -43,7 +43,15 @@ namespace Assignment2
             // a) What is the difference between an Abstract Class and an Interface?
 
             // Answer: 
-            // - 
+            // -  Abstract Class:
+            //      .can contain abstract or Implemented [methods, properties,class ]
+            //      .you can use the method or property you need
+            //      .can contain constructor
+
+            // - interface:
+            //      .cannot contain Implemented 
+            //      .you have to use all members because it's a contract
+            //      .can't contain constructor
 
 
 
@@ -52,15 +60,16 @@ namespace Assignment2
 
 
             // Answer: 
-            // 
+            // choose an Interface when you need to force all developers to use all its members
 
 
 
             //c) Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
 
 
-            // Answer: 
-            // 
+            // Answer:
+            // no, class can only inherit from only one abstract class (single inheritence)
+            // yes, class can implement multiple interfaces
 
 
 
