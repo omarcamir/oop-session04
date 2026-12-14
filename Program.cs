@@ -6,74 +6,61 @@ namespace Assignment2
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("OOP 03 – Smart Delivery Management");
+            Console.WriteLine("OOP 04 – Smart Delivery Management");
 
             //Console.WriteLine("\n Part 01 : Theoretical Questions");
 
-            #region Q1 Overloading, Overriding, and Binding
-            //Console.WriteLine("\nQ1 Overloading, Overriding, and Binding");
+            #region Q1 Abstraction
+            //Console.WriteLine("\nQ1 Abstraction");
 
 
-            // a) What is the difference between Method Overloading and Method Overriding?
-
-            // Answer: 
-            // - Method Overloading: is to create the same Method with the same name but the difference is
-            // the number, types, arrangement of the parameters
-
-            // - Method Overriding: is to inherit the method inside the child but with different behavior
-
-
-
-            //b) What is the difference between Static Binding and Dynamic Binding?
+            // a) What is Abstraction in Object-Oriented Programming?
 
             // Answer: 
-            // - Static Binding: 
-            // at compile time
-            // Faster before running program
-            // Reference Type decides
-            // like : Method Overloading - Method Hiding (new)
+            // it's a way to hide data which in no need to deal with outside World
+            // and it shows the Guidlines which we will work with
 
 
-            // - Dynamic Binding:
-            // at run time
-            // slightly slower with every call
-            // Object Type decides
-            // like : Method overriding (virtual/override)
+
+            //b) Why is abstraction considered one of the four pillars of OOP?
+
+            // Answer:
+            // becaue
+            // - it reduces complexity
+            // - improve maintainability
+            // - enhance security by hiding the senstive data 
+            // - it supports reusability 
 
 
 
 
 
             #endregion
-            #region Q2 Sealed Classes and Methods
-            //Console.WriteLine("\nQ2 Sealed Classes and Methods");
+            #region Q2 Abstract Classes vs. Interfaces
+            //Console.WriteLine("\nQ2 Abstract Classes vs. Interfaces");
 
 
-            // a) What is the purpose of the sealed keyword when applied to a class?
-
-            // Answer: 
-            // - When Sealed is applied to class it stops the chain of inheritence, no child can inherit it
-
-
-
-
-            //b) What is the difference between a sealed class and a sealed method?
+            // a) What is the difference between an Abstract Class and an Interface?
 
             // Answer: 
-            // - Sealed Class: 
-            //  prevents the inheritance for the class with all its members 
-
-            // - Sealed Method: 
-            //  it's for a specific method inside the class so you cannot override this method,
-            //  but you still can inherit the class with its other members
+            // - 
 
 
 
-            //c) Can a sealed method be overridden? Why?
+
+            //b) When would you choose an Interface instead of an Abstract Class?
+
 
             // Answer: 
-            // sealed method cannot be overridden 
-            // because the sealed keyword prevents overriding 
+            // 
+
+
+
+            //c) Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
+
+
+            // Answer: 
+            // 
 
 
 
