@@ -3,7 +3,7 @@ using AssignmentS004OOP.Interface;
 
 namespace AssignmentS004OOP.Shipments
 {
-    internal class InternationalShipment : Shipment, ITrackable
+    internal class InternationalShipment : Shipment, ITrackable, IInsurable
     {
         private string destinationCountry;
         private decimal customsFee;
@@ -72,6 +72,11 @@ namespace AssignmentS004OOP.Shipments
         public string GetTrackingStatus()
         {
             return $"Shipment {TrackingCode} has been Delivered.";
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
         }
     }
 }

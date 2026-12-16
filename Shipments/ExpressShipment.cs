@@ -3,7 +3,7 @@ using AssignmentS004OOP.Interface;
 
 namespace AssignmentS004OOP.Shipments
 {
-    internal class ExpressShipment : Shipment, ITrackable
+    internal class ExpressShipment : Shipment, ITrackable, IInsurable
     {
         private decimal extraFee;
         public decimal ExtraFee
@@ -45,6 +45,9 @@ namespace AssignmentS004OOP.Shipments
             return $"Shipment {TrackingCode} Out for Delivery";
         }
 
-
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
     }
 }

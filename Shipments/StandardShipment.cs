@@ -3,7 +3,7 @@ using AssignmentS004OOP.Interface;
 
 namespace AssignmentS004OOP.Shipments
 {
-    internal class StandardShipment : Shipment, ITrackable
+    internal class StandardShipment : Shipment, ITrackable, IInsurable
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
@@ -28,7 +28,11 @@ namespace AssignmentS004OOP.Shipments
             Console.WriteLine($"Destination: {this.Destination.GetFullAddress()}");
             Console.WriteLine($"Estimated Cost: {this.EstimatedCost}");
 
+        }
 
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.05m;
         }
     }
 }
