@@ -134,8 +134,10 @@ namespace AssignmentS004OOP.Shipments
             }
         }
 
-
-
+        internal object GetTrackingStatus()
+        {
+            throw new NotImplementedException();
+        }
     }
 
 

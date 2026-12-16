@@ -1,4 +1,5 @@
-﻿using AssignmentS004OOP.Shipments;
+﻿using AssignmentS004OOP.Interface;
+using AssignmentS004OOP.Shipments;
 
 namespace AssignmentS004OOP.Delivery
 {
@@ -100,6 +101,20 @@ namespace AssignmentS004OOP.Delivery
                     shipments[i].PrintShipment();
                     Console.WriteLine("----------------------");
                 }
+            }
+        }
+
+        public void PrintTrackingStatuses()
+        {
+            foreach (var shipment in shipments)
+            {
+                if (shipment != null && shipment is ITrackable trackable)
+                {
+                    Console.WriteLine($"Tracking Status of {shipment.TrackingCode}: {trackable.GetTrackingStatus()}");
+
+
+                }
+
             }
         }
     }
