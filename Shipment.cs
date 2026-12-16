@@ -1,6 +1,6 @@
 ﻿namespace Assignment2
 {
-    internal class Shipment
+    internal abstract class Shipment
     {
         private string trackingCode;
         private string description;
@@ -74,7 +74,8 @@
             }
         }
 
-        public virtual decimal EstimatedCost => this.deliveryFee + (this.weight * 5);
+        //public virtual decimal EstimatedCost => this.deliveryFee + (this.weight * 5);
+        public abstract decimal EstimatedCost { get; }
 
 
         public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
@@ -105,15 +106,16 @@
             }
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"TrackingCode: {this.trackingCode}");
-            Console.WriteLine($"Description: {description}");
-            Console.WriteLine($"Weight: {weight}");
-            Console.WriteLine($"Delivery Fee: {deliveryFee}");
-            Console.WriteLine($"Destination: {this.Destination.GetFullAddress()}");
-            Console.WriteLine($"Estimated Cost: {this.EstimatedCost}");
-        }
+        //public virtual void PrintShipment()
+        //{
+        //    Console.WriteLine($"TrackingCode: {this.trackingCode}");
+        //    Console.WriteLine($"Description: {description}");
+        //    Console.WriteLine($"Weight: {weight}");
+        //    Console.WriteLine($"Delivery Fee: {deliveryFee}");
+        //    Console.WriteLine($"Destination: {this.Destination.GetFullAddress()}");
+        //    Console.WriteLine($"Estimated Cost: {this.EstimatedCost}");
+        //}
+        public abstract void PrintShipment();
 
         public void WeightUpdate(decimal weight)
         {
