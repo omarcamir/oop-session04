@@ -1,4 +1,6 @@
 ﻿
+using AssignmentS004OOP.Shipments;
+
 namespace Assignment2
 {
     internal class DeliveryCenter

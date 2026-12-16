@@ -1,8 +1,9 @@
 ﻿using Assignment2;
+using AssignmentS004OOP.Interface;
 
 namespace AssignmentS004OOP.Shipments
 {
-    internal class StandardShipment : Shipment
+    internal class StandardShipment : Shipment, ITrackable
     {
         public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         {
@@ -11,6 +12,10 @@ namespace AssignmentS004OOP.Shipments
         }
         public override decimal EstimatedCost => this.DeliveryFee + (this.Weight * 5);
 
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Ready.";
+        }
 
         public override void PrintShipment()
         {

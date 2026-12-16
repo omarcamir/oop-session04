@@ -1,8 +1,9 @@
 ﻿using Assignment2;
+using AssignmentS004OOP.Interface;
 
 namespace AssignmentS004OOP.Shipments
 {
-    internal class ExpressShipment : Shipment
+    internal class ExpressShipment : Shipment, ITrackable
     {
         private decimal extraFee;
         public decimal ExtraFee
@@ -37,6 +38,11 @@ namespace AssignmentS004OOP.Shipments
             Console.WriteLine($"Destination: {this.Destination.GetFullAddress()}");
             Console.WriteLine($"Estimated Cost: {this.EstimatedCost}");
             Console.WriteLine($"Extra Fee: {this.ExtraFee}");
+        }
+
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} Out for Delivery";
         }
 
 
