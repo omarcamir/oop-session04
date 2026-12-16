@@ -1,4 +1,4 @@
-﻿namespace Assignment2
+﻿namespace AssignmentS004OOP.Delivery
 {
     public class DeliveryAddress
     {
