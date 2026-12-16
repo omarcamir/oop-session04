@@ -1,4 +1,5 @@
 ﻿using AssignmentS004OOP.Delivery;
+using AssignmentS004OOP.Interface;
 using AssignmentS004OOP.Shipments;
 
 namespace Assignment2
@@ -81,69 +82,50 @@ namespace Assignment2
 
             Console.WriteLine("\n Part 02 : Practical Questions");
 
+            DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir", 123);
+            DeliveryAddress address2 = new DeliveryAddress("Giza", "Pyramids", 456);
+            DeliveryAddress address3 = new DeliveryAddress("Munichen", "Munichen Bridge", 789);
 
-            StandardShipment standard = new StandardShipment(
-                "SH001", "Laptop", 3, 80, new DeliveryAddress()
-            );
 
-            ExpressShipment express = new ExpressShipment(
-                "SH002", "Mobile Phone", 2, 60, new DeliveryAddress(), 30
-            );
+            StandardShipment standard = new StandardShipment("SH001", "Standard Shipment Item", 10m, 45, address1);
 
-            InternationalShipment international = new InternationalShipment(
-                "SH003", "Television", 8, 120, new DeliveryAddress(), "Germany", 100
-            );
+            ExpressShipment express = new ExpressShipment("SH002", "Laptop", 6, 40, address2, 30m);
+
+            InternationalShipment international = new InternationalShipment("SH003", "Watch", 10, 200, address3, "Germany", 10);
 
 
             DeliveryCenter center = new DeliveryCenter("Main Center");
-
-
             center.AddShipment(standard);
             center.AddShipment(express);
             center.AddShipment(international);
 
+            center.PrintAllShipments();
+            Console.WriteLine("\n============");
+            center.PrintTrackingStatuses();
+            Console.WriteLine("\n============");
 
-
-            Shipment[] shipments =
-            {
+            IInsurable[] shipments = [
                 standard,
                 express,
                 international
-            };
-
-            foreach (Shipment shipment in shipments)
+                ];
+            foreach (var item in shipments)
             {
-                Console.WriteLine("\n=====================");
-                shipment.PrintShipment();
+                DeliveryReport.PrintInsurance(item);
+
             }
+            Console.WriteLine("\n============");
 
+            ITrackable[] allShipments = [
+                standard,
+                express,
+                international
+                ];
+            foreach (var item in allShipments)
+            {
+                DeliveryReport.PrintShipment(item);
 
-            Console.WriteLine("\n=========");
-
-            standard.WeightUpdate(5);
-
-            standard.PrintShipment();
-
-            Console.WriteLine("\n=========");
-
-            standard.WeightUpdate(5, 0.5m);
-            standard.PrintShipment();
-
-            Console.WriteLine("\n=========");
-
-            PriorityInternationalShipment priority =
-            new PriorityInternationalShipment(
-                "SH004",
-                "Camera",
-                4,
-                100,
-                new DeliveryAddress(),
-                "France",
-                50
-            );
-
-            priority.GenerateCustomsReport();
-
+            }
 
         }
     }
